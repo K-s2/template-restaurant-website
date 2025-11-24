@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: restaurant_db
+      POSTGRES_USER: restaurant_user
+      POSTGRES_PASSWORD: restaurant123
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  backend:
+    build: ./restaurant-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod  # Опционально
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/restaurant_db
+      - SPRING_DATASOURCE_USERNAME=restaurant_user
+      - SPRING_DATASOURCE_PASSWORD=restaurant123
+    depends_on:
+      - db
+
+  frontend:
+    build: ./restaurant-frontend
+    ports:
+      - "3000:80"  # Frontend на Nginx
+    depends_on:
+      - backend
+volumes:
+  db-data:
