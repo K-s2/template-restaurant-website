@@ -1,8 +1,15 @@
 package com.example.restaraunt.template.restaraunt.model;
 
-import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "menu_items")
@@ -24,6 +31,9 @@ public class MenuItem {
     private String category;
 
     private String imageUrl;
+    @Lob
+    @Column(name = "image_data", columnDefinition = "bytea")
+    private byte[] imageData;
 
     private Boolean isAvailable = true;
 
@@ -65,6 +75,9 @@ public class MenuItem {
 
     public String getImageUrl() { return imageUrl; }
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+
+    public byte[] getImageData() { return imageData; }
+    public void setImageData(byte[] imageData) { this.imageData = imageData; }
 
     public Boolean getIsAvailable() { return isAvailable; }
     public void setIsAvailable(Boolean isAvailable) { this.isAvailable = isAvailable; }
